@@ -58,7 +58,7 @@ wiremock = "0.6"
 # but does not enable the `extra-traits` feature that provides it, so it only
 # compiles when something else in the host graph does. Remove once fixed upstream.
 [build-dependencies]
-syn = { version = "2.0.115", features = ["extra-traits"], optional = true }
+syn = { version = "3.0.10", features = ["extra-traits"], optional = true }
 
 [features]
 default = []
