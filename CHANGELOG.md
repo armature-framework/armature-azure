@@ -9,6 +9,16 @@ Earlier changes are recorded in the workspace [`CHANGELOG.md`](../CHANGELOG.md).
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-14
+
+### Changed
+
+- **Breaking:** the `cosmos` feature moves from `azure_data_cosmos` 0.38 to 1.x. `armature-azure` re-exports `azure_data_cosmos`, and `AzureServices::cosmos` and `cosmos_database` return its `CosmosClient` and `DatabaseClient`, so code using those types needs `azure_data_cosmos` 1.x. The requirement is 1.0 rather than 1.1, because 1.1.1 depends on a yanked `azure_data_cosmos_macros` release.
+
+### Fixed
+
+- Builds again with any Azure feature enabled. 0.5.0 fails to compile because `azure_core_macros` 1.0.0 needs `syn`'s `extra-traits` feature without enabling it; the `auth` feature now enables it.
+
 ## [0.5.0] - 2026-12-04
 
 ### Changed
