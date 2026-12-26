@@ -9,6 +9,14 @@ Earlier changes are recorded in the workspace [`CHANGELOG.md`](../CHANGELOG.md).
 
 ## [Unreleased]
 
+### Changed
+
+- Requires `parking_lot` 0.13 (was `0.12`), which wants Rust 1.95 or newer.
+
+### Removed
+
+- Dropped the `syn` build dependency. It only worked around `azure_core_macros` 1.0.0, and 1.0.1 enables the `syn` feature it needs. A lockfile that holds `azure_core_macros` 1.0.0 needs `cargo update -p azure_core_macros`.
+
 ## [0.6.0] - 2026-12-14
 
 ### Changed
