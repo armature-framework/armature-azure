@@ -46,7 +46,7 @@ thiserror = "2.0"
 
 # Utilities
 tracing = "0.1"
-parking_lot = "0.12"
+parking_lot = "0.13"
 url = "2.5"
 
 [dev-dependencies]
@@ -54,16 +54,10 @@ cargo-husky = { version = "1.5", default-features = false, features = ["user-hoo
 tokio = { version = "1.53", features = ["rt-multi-thread", "macros", "sync", "time", "net", "io-util", "fs", "test-util"] }
 wiremock = "0.6"
 
-# Not used directly. azure_core_macros 1.0.0 formats `syn` types with `Debug`
-# but does not enable the `extra-traits` feature that provides it, so it only
-# compiles when something else in the host graph does. Remove once fixed upstream.
-[build-dependencies]
-syn = { version = "2.0.115", features = ["extra-traits"], optional = true }
-
 [features]
 default = []
 # Core auth
-auth = ["azure_identity", "azure_core", "dep:syn"]
+auth = ["azure_identity", "azure_core"]
 # Individual services
 blob = ["azure_storage_blob", "auth"]
 queue = ["azure_storage_queue", "auth"]
